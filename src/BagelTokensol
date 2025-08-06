@@ -1,0 +1,13 @@
+//SPDX-License-identifier:MIT
+
+pragma solidity ^0.8.24;
+
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {OWnable} from "@openzeppelin/contracts/access/Ownable.sol";
+
+contract BagelToken is IERC20, Ownable {
+    constructor()ERC20("BBagelToken","BT")Ownable(msg.sender){}
+    function mint(addrress account,uint256 amount)external onlyOwner {
+        _mint(account, amount);
+    }
+}
